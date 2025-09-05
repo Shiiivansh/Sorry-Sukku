@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorry Sukku 💖</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      text-align: center;
+      padding: 40px;
+      color: #333;
+      overflow-x: hidden;
+      cursor: url('https://cur.cursors-4u.net/heart/hea-1/hea70.cur'), auto;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      max-width: 650px;
+      margin: auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      color: #ff4081;
+      font-size: 2.5rem;
+      animation: shake 2s infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin: 15px 0;
+    }
+
+    .heart {
+      font-size: 3rem;
+      animation: heartbeat 1s infinite;
+      color: red;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.2); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 25px;
+      background: #ff4081;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    button:hover {
+      background: #e91e63;
+      transform: scale(1.05);
+    }
+
+    .noBtn {
+      background: #666;
+    }
+    .noBtn:hover {
+      background: #444;
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.3rem;
+      color: #444;
+      white-space: pre-line;
+    }
+
+    /* Floating balloons */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      font-size: 2.5rem;
+      animation: floatUp 8s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>😔 Sorry Sukku 🐼💖</h1>
+    <p>
+      Sorry yaar, tujhe itna pareshaan karne ke liye. 
+      Last kuch dino se thoda sa irritating ho gaya tha, I know
+      and aaj ye filter vaali baaat pr thoda sa hurt hogya tha to al bal krne lga <br><br>
+      Agar tujhe gussa aata h kisi cheez se to bol diya kr jo bhi aata h dimaak me – 
+      anything seedha mere se bolne me kyu time leti h seedha bol diya kr mujhse. <br><br>
+      Kabhi-kabhi main waise hi maar-khane wale kaam kar deta hoon 🙈<br><br>
+      You mean a lot to me. 
+      Tu jab muh fula leti hai na, mujhe bilkul acha nahi lagta 💔🥺<br><br>
+      Moveon my twin normal ho jaate hain?🥰😊
+    </p>
+    
+    <div class="heart">❤️</div>
+    
+    <button onclick="forgiveMe()">I Forgive You ❤️</button>
+    <button class="noBtn" id="noBtn" onclick="dontForgive()">I Don’t Forgive You 😤</button>
+    
+    <div class="message" id="messageBox"></div>
+  </div>
+
+  <script>
+    let forgiven = false;
+
+    function forgiveMe() {
+      forgiven = true;
+      const msg = "Yayyy! 🤗💞 🎉\n\n" + 
+                  "Aur bina ruke reel spam is all I need jisse me efforts ke saath dekhu😂\n" + 
+                  "Itna to can do type shit h teere liye🌸✨";
+      let i = 0;
+      let box = document.getElementById("messageBox");
+      box.style.display = "block";
+      box.innerHTML = "";
+      function typeWriter() {
+        if (i < msg.length) {
+          box.innerHTML += msg.charAt(i);
+          i++;
+          setTimeout(typeWriter, 50);
+        }
+      }
+      typeWriter();
+
+      // start balloons
+      setInterval(createBalloon, 800);
+    }
+
+    function dontForgive() {
+      alert("😢 Arrey yaar, maaf kar de na ese karegi abhi good boy bhi to hu as you know 🙈💔");
+    }
+
+    // Funny escape effect for "Don't Forgive" button
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      if (!forgiven) {
+        const x = Math.floor(Math.random() * 200) - 100;
+        const y = Math.floor(Math.random() * 200) - 100;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      }
+    });
+
+    // Floating balloons
+    function createBalloon() {
+      if (!forgiven) return; // balloons only if forgiven
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      const emojis = ["🎈", "🎉", "💖", "🥳", "🐼"];
+      balloon.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(balloon);
+
+      setTimeout(() => {
+        balloon.remove();
+      }, 10000);
+    }
+  </script>
+
+</body>
+</html>
+
